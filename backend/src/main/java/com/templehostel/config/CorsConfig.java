@@ -1,3 +1,4 @@
+
 package com.templehostel.config;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -13,10 +14,20 @@ public class CorsConfig implements WebMvcConfigurer {
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {
+
         String[] origins = frontendUrl.split("\\s*,\\s*");
-        registry.addMapping("/api/**")
+
+        registry.addMapping("/**")
                 .allowedOrigins(origins)
-                .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
-                .allowedHeaders("*");
+                .allowedMethods(
+                        "GET",
+                        "POST",
+                        "PUT",
+                        "DELETE",
+                        "OPTIONS",
+                        "PATCH"
+                )
+                .allowedHeaders("*")
+                .allowCredentials(true);
     }
 }
